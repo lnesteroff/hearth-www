@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14110d" media="(prefers-color-scheme: dark)">
+  <title>Privacy Policy — Hearth</title>
+  <meta name="description" content="Hearth is a journal that runs entirely on your phone. Your data never leaves your device unless you turn on encrypted backup or send anonymous feedback.">
+  <link rel="canonical" href="https://hearth.murcur.io/privacy/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow"><a href="/">Hearth</a></p>
+    <h1>Privacy Policy</h1>
+    <p class="meta"><strong>Last updated:</strong> 21 May 2026<br>
+    <strong>Effective:</strong> at first public Play Store release</p>
+
+    <h2>The short version</h2>
+
+    <p>Hearth is a journal that runs entirely on your phone. Your journal entries, photos, voice memos, and AI-generated reflections never leave your device. There is no cloud account to sign up for. There is no server holding your writing.</p>
+
+    <p>There are three small exceptions, all of them opt-in or initiated by you:</p>
+
+    <ol>
+      <li><strong>Google Play Billing</strong> sees that you bought a subscription. It never sees your journal.</li>
+      <li><strong>Google Drive backup</strong>, if you turn it on, sends an <em>encrypted bundle</em> to <em>your own</em> Drive &mdash; your passphrase, your storage.</li>
+      <li><strong>The feedback form</strong>, if you choose to use it, sends the text you type to a small server we run. The journal itself is never attached.</li>
+    </ol>
+
+    <p>Everything below is the long version of those three sentences.</p>
+
+    <h2>Who runs Hearth</h2>
+
+    <p>Hearth is built by a small independent team. We do not sell user data and we do not have advertising partners. Our business model is: optional Premium subscriptions on Google Play. That is the only money flow connected to the app.</p>
+
+    <p>If you need to reach us about this policy, write to <a href="mailto:contact@murcur.io">contact@murcur.io</a>. We answer in person &mdash; there is no support bot.</p>
+
+    <h2>What stays on your device</h2>
+
+    <p>The following are stored <strong>only</strong> on your phone, in an encrypted local database (SQLCipher):</p>
+
+    <ul>
+      <li>Every journal entry (text, formatting, timestamps).</li>
+      <li>Photos and voice memos you attach to entries.</li>
+      <li>Mood tags, whether you set them manually or generated them with on-device AI.</li>
+      <li>AI reflections, summaries, topic links, and any other Premium-generated content.</li>
+      <li>Search history (in-memory only; cleared when the app is closed).</li>
+      <li>App settings (theme, notification schedule, app-lock preferences).</li>
+    </ul>
+
+    <p>We do not transmit any of the above to a server we run, to Google, or to any third party. There is no analytics SDK, no Crashlytics, no Firebase, no Sentry, and no event-tracking pixel in the app.</p>
+
+    <p>The database is decrypted at runtime using a key sealed in the Android Keystore (and, on devices where you enable App Lock, gated behind your fingerprint, face unlock, or PIN). If your phone is lost or stolen and the device lock is set, the data on disk is unreadable without you.</p>
+
+    <h2>On-device AI (Gemini Nano via AICore)</h2>
+
+    <p>Hearth Premium uses Google&rsquo;s <strong>Gemini Nano</strong> model running locally on your device via the AICore SDK. The model is loaded once by Play Services and lives on your phone. When the app asks it to read an entry &mdash; to suggest a mood tag, write a one-sentence summary, or compose your weekly reflection &mdash; the entry text is read from memory, the model processes it locally, and the result is written back to memory.</p>
+
+    <p><strong>Your entry text is not sent to Google during this process.</strong> The AICore SDK is on-device by design; that is the entire point of using it. The same model code that Pixel devices use for the &ldquo;Summarize Recording&rdquo; feature is the code Hearth uses for journal reflection.</p>
+
+    <p>There is one limited telemetry stream worth disclosing: the AICore SDK reports to Google Play Services that <em>the model ran</em> (success, failure, duration). It does not include the entry content. We do not control this telemetry &mdash; it is a Play Services system stream &mdash; and we do not receive any of it. If you have AICore installed for any reason (Pixel users have it shipped), the same telemetry stream already exists; Hearth&rsquo;s use of the SDK adds nothing.</p>
+
+    <p>If your device does not ship Gemini Nano (most non-Pixel devices, as of this writing), the AI features show a friendly &ldquo;not available on this device&rdquo; message in Settings &rarr; AI Insights instead of falling back to a cloud model. We do not have a cloud-AI fallback. AI is on-device or it is off.</p>
+
+    <h2>Google Play Billing</h2>
+
+    <p>If you buy Premium (monthly, yearly, or lifetime), the purchase is handled by Google Play Billing. Google sees the purchase event and tells Hearth one thing: <em>&ldquo;this user has Premium.&rdquo;</em> Hearth stores that entitlement locally so we can grant the Premium features offline. The card data, your billing address, and any other purchase metadata stay with Google and never reach our app.</p>
+
+    <p>If you start the 14-day free trial, Google Play handles the trial state. We never see your payment details. Cancel anytime via Settings &rarr; Account &rarr; Manage subscription, which deep-links you to Google Play&rsquo;s subscription management screen.</p>
+
+    <p>We do <strong>not</strong> use RevenueCat or any other billing wrapper SDK. The Play Billing client is the only billing-side dependency.</p>
+
+    <h2>Optional encrypted backup to your Google Drive</h2>
+
+    <p>If you turn on Backup in Settings &rarr; Backup, Hearth bundles your journal database into a single encrypted blob and uploads it to <strong>your own</strong> Google Drive &mdash; to a folder Hearth can read but you (and Drive) cannot see in your file browser (the <code>drive.appdata</code> scope). The encryption uses a passphrase you set during the backup setup flow. <strong>We never see your passphrase.</strong> We do not store your passphrase anywhere on our servers (there are no servers in this flow), and we cannot help you recover it if you lose it.</p>
+
+    <p>This is the closest parallel to how a password manager exports an encrypted vault to iCloud: the file leaves your phone, but it leaves only as ciphertext you control. If Google&rsquo;s servers were compromised, the attacker would get a blob of bytes that cannot be opened without your passphrase.</p>
+
+    <p>You can disable Backup at any time, which stops further uploads. The Drive folder remains as-is; you can delete it manually from drive.google.com if you want the file gone from Google&rsquo;s servers. (Drive&rsquo;s deletion is subject to Google&rsquo;s own retention policies, which we do not control.)</p>
+
+    <h2>Optional anonymous feedback form</h2>
+
+    <p>Settings &rarr; Support &rarr; Send feedback opens an in-app form. The form is <strong>anonymous by default</strong>:</p>
+
+    <ul>
+      <li>The text you type is sent over HTTPS to a small server (a Cloudflare Worker) that the Hearth team runs. The team reads it; nothing is forwarded to a third party.</li>
+      <li>Your <strong>email address is optional</strong> &mdash; there&rsquo;s a checkbox. If you want a reply, tick it and we&rsquo;ll see your email next to your message. Otherwise we see only the text.</li>
+      <li>Recent <strong>crash logs</strong> are optional too &mdash; there&rsquo;s a separate checkbox, unticked by default. Crash logs are stored on-device for 30 days, then auto-purged. If you attach them, the log we receive contains stack traces and the device model; it does <strong>not</strong> contain entry content or anything from your journal.</li>
+      <li>No IP address is logged at the server. No analytics SDK is in the loop.</li>
+    </ul>
+
+    <p>If you have provided an email and later want the submission deleted, write to <a href="mailto:contact@murcur.io">contact@murcur.io</a> and we will remove it. Anonymous submissions (no email attached) cannot be linked back to you and so cannot be selectively deleted &mdash; they are functionally anonymous from the moment they arrive.</p>
+
+    <h2>Local notifications</h2>
+
+    <p>If you turn on the Weekly reflection notification in Settings &rarr; Notifications, Hearth schedules a reminder using Android&rsquo;s <code>WorkManager</code> / <code>AlarmManager</code>. The notification fires locally on your phone at the time you picked. <strong>No push token is registered, no server tells your phone to fire &mdash; the schedule is entirely on-device.</strong></p>
+
+    <p>The notification permission Hearth requests is <code>POST_NOTIFICATIONS</code>, which is required by Android 13+ before any local notification can be shown. Decline it, or revoke it later in system settings, and Hearth simply won&rsquo;t show the weekly reminder; the rest of the app is unaffected.</p>
+
+    <h2>Permissions Hearth requests</h2>
+
+    <table>
+      <thead>
+        <tr><th>Permission</th><th>Why</th><th>Required?</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>POST_NOTIFICATIONS</code></td>
+          <td>To show the weekly reflection reminder you opt into.</td>
+          <td>Optional. Decline &rarr; no weekly reminder.</td>
+        </tr>
+        <tr>
+          <td><code>RECORD_AUDIO</code></td>
+          <td>To capture voice memos attached to entries (stored on-device).</td>
+          <td>Optional. Asked only when you tap the mic in the editor.</td>
+        </tr>
+        <tr>
+          <td><code>ACCESS_NETWORK_STATE</code></td>
+          <td>To show &ldquo;Will back up when on WiFi&rdquo; / &ldquo;Offline&rdquo; badges next to the Backup row, so you know whether your scheduled backup will run.</td>
+          <td>Install-time. No runtime prompt.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>No <code>READ_CONTACTS</code>, no <code>ACCESS_FINE_LOCATION</code>, no <code>READ_SMS</code>, no <code>READ_PHONE_STATE</code>, no <code>READ_EXTERNAL_STORAGE</code>. We do not request the Advertising ID, the Android ID, or any other persistent device identifier.</p>
+
+    <h2>Third-party SDKs</h2>
+
+    <p>We disclose every SDK in the app that <em>could</em> see user data, and what it sees:</p>
+
+    <table>
+      <thead>
+        <tr><th>SDK</th><th>What it sees</th><th>Where it sends it</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>AICore</strong> (<code>com.google.ai.edge.aicore</code>)</td>
+          <td>Entry text, but only in memory on your device.</td>
+          <td>Nowhere &mdash; runs on-device. (Google receives runtime telemetry about the model, not the content.)</td>
+        </tr>
+        <tr>
+          <td><strong>Google Play Billing</strong> (<code>com.android.billingclient</code>)</td>
+          <td>Purchase events when you buy Premium.</td>
+          <td>Google, as part of the Play purchase flow.</td>
+        </tr>
+        <tr>
+          <td><strong>Google Drive API</strong> (<code>com.google.android.gms:play-services-drive</code>)</td>
+          <td>Only an encrypted backup blob, only if you turn Backup on.</td>
+          <td>Your own Drive, in the appdata folder.</td>
+        </tr>
+        <tr>
+          <td><strong>Kotlin / Compose / AndroidX libraries</strong></td>
+          <td>Nothing &mdash; these are UI framework code, no network egress.</td>
+          <td>n/a</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>There is no Firebase, no Crashlytics, no Sentry, no Mixpanel, no Amplitude, no Segment, no Adjust, no AppsFlyer, no Branch, no Facebook SDK, no Google Analytics. We can say this categorically because the Gradle dependency list is short and is visible to anyone who inspects the published app bundle.</p>
+
+    <h2>Children&rsquo;s privacy</h2>
+
+    <p>Hearth is not directed at children under 13. The Play Store age rating is Teen (13+). We do not knowingly collect data from users under 13. If you believe a minor under 13 has provided information through the feedback form, write to <a href="mailto:contact@murcur.io">contact@murcur.io</a> and we will remove the submission.</p>
+
+    <h2>Your rights</h2>
+
+    <p>Because almost all data is on your device, you have direct control:</p>
+
+    <ul>
+      <li><strong>See your data</strong>: it&rsquo;s in the app; the app is the interface.</li>
+      <li><strong>Export your data</strong>: Settings &rarr; Data &rarr; Export all entries produces an encrypted bundle (the same format used for backup).</li>
+      <li><strong>Delete your data</strong>: Settings &rarr; Data &rarr; Delete all data wipes the entire local database (typed-confirm required, no undo).</li>
+      <li><strong>Delete feedback submissions</strong> linked to an email: write to <a href="mailto:contact@murcur.io">contact@murcur.io</a>. Anonymous submissions cannot be linked back and so cannot be selectively deleted.</li>
+      <li><strong>Delete Drive backups</strong>: turn Backup off, then delete the Hearth appdata folder from drive.google.com.</li>
+      <li><strong>Cancel Premium</strong>: Settings &rarr; Account &rarr; Manage subscription, which opens Google Play&rsquo;s subscription management.</li>
+    </ul>
+
+    <p>We do not need to &ldquo;verify your identity&rdquo; before processing a deletion request because there is no account system to verify against. Whatever&rsquo;s on your phone is yours to delete with a single tap; whatever you&rsquo;ve sent to the feedback form with an email attached, you delete by sending us that email and the words &ldquo;please delete my feedback.&rdquo;</p>
+
+    <p>If you live in a jurisdiction with formal data-protection rights (GDPR, CCPA, UK GDPR, etc.), the rights above already exceed what those frameworks grant in the small surface where they would apply (the feedback-form data flow). We process opt-in feedback under &ldquo;legitimate interest&rdquo; &mdash; supporting an indie app&rsquo;s users &mdash; and treat any deletion request as binding regardless of jurisdiction.</p>
+
+    <h2>Changes to this policy</h2>
+
+    <p>If we update this policy, the updated version replaces the file at the URL above. Significant changes will be flagged inside the app via Settings &rarr; About on next launch (a small &ldquo;policy updated&rdquo; marker next to the row) for 30 days after publication. We do not push notifications about policy changes &mdash; they would be more interruption than the change warrants.</p>
+
+    <p>The &ldquo;Last updated&rdquo; date at the top of this document is authoritative. If you want to track diffs, this file lives in the public <a href="https://github.com/lnesteroff/hearth-www">hearth-www</a> repository and every change is committed there with a normal git history.</p>
+
+    <h2>Contact</h2>
+
+    <ul>
+      <li>Privacy questions or deletion requests: <a href="mailto:contact@murcur.io">contact@murcur.io</a></li>
+      <li>App support / bug reports: in-app via Settings &rarr; Support &rarr; Send feedback.</li>
+    </ul>
+
+    <p>If neither path works for you, we do not have a backup contact. We are a small team; the email and the in-app form are the only paths in.</p>
+
+    <footer>
+      <p><a href="/">&larr; Back to hearth.murcur.io</a> · Built by <a href="https://murcur.io">Murcurio Labs</a></p>
+    </footer>
+  </main>
+</body>
+</html>
